@@ -1,31 +1,16 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
+<html lang="en">
   <head>
-    {% include head.html %}
-    {% include head/custom.html %}
+    <meta charset="utf-8">
+    <title>Xuan-Phi Nguyen · Site moved</title>
+    {% assign destination = page.url | absolute_url %}
+    <link rel="canonical" href="{{ destination | escape }}">
+    <script>
+      window.location.replace({{ site.url | jsonify }} + window.location.pathname + window.location.search + window.location.hash);
+    </script>
+    <meta http-equiv="refresh" content="0; url={{ destination | escape }}">
   </head>
-
   <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
+    <p>This site has moved. <a href="{{ destination | escape }}">Continue to Xuan-Phi Nguyen’s site</a>.</p>
   </body>
 </html>
